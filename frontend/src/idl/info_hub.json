@@ -1,0 +1,66 @@
+{
+  "version": "0.1.0",
+  "name": "info_hub",
+  "instructions": [
+    {
+      "name": "submitContent",
+      "accounts": [
+        { "name": "author", "isMut": true, "isSigner": true },
+        { "name": "contentRecord", "isMut": true, "isSigner": false },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": [
+        { "name": "contentHash", "type": { "array": ["u8", 32] } },
+        { "name": "contentType", "type": "u8" },
+        { "name": "uri", "type": "string" }
+      ]
+    },
+    {
+      "name": "reviewContent",
+      "accounts": [
+        { "name": "auditor", "isMut": true, "isSigner": true },
+        { "name": "contentRecord", "isMut": true, "isSigner": false },
+        { "name": "authorPoints", "isMut": true, "isSigner": false },
+        { "name": "auditorPoints", "isMut": true, "isSigner": false },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": [{ "name": "approve", "type": "bool" }]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "ContentRecord",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "contentHash", "type": { "array": ["u8", 32] } },
+          { "name": "contentType", "type": "u8" },
+          { "name": "author", "type": "publicKey" },
+          { "name": "auditor", "type": "publicKey" },
+          { "name": "status", "type": "u8" },
+          { "name": "createdAt", "type": "i64" },
+          { "name": "decidedAt", "type": "i64" },
+          { "name": "uri", "type": "string" }
+        ]
+      }
+    },
+    {
+      "name": "PointsAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "owner", "type": "publicKey" },
+          { "name": "points", "type": "u64" }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    { "code": 6000, "name": "UriTooLong", "msg": "URI too long" },
+    { "code": 6001, "name": "InvalidContentType", "msg": "Invalid content type" },
+    { "code": 6002, "name": "NotPending", "msg": "Content record is not pending" },
+    { "code": 6003, "name": "PointsOwnerMismatch", "msg": "Points account owner mismatch" },
+    { "code": 6004, "name": "MathOverflow", "msg": "Math overflow" }
+  ]
+}
+
